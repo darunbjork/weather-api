@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import "./App.css";
+import ItemCard from "./ItemCard";
 
 function App() {
   const [data, setData] = useState([]);
@@ -42,13 +44,9 @@ function App() {
       {!loading && (
         <div>
           <p>Found {data.length}</p>
+
           {data.map((name) => (
-            <div>
-              <p>{name.time}</p>
-              <p>Temperature: {name.temperature}</p>
-              <p>Wind Speed: {name.windspeed}</p>
-              <p>Time: {new Date(name.time).toLocaleTimeString()}</p>
-            </div>
+            <ItemCard key={name.time} props={name} />
           ))}
         </div>
       )}
